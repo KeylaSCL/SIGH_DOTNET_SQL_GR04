@@ -1,0 +1,208 @@
+/* SIGH · Menú dinámico superior (Views/Shared/Menu.ascx) y barra de ruta.
+   Estructura idéntica al menú superior de Java, con control de apertura/cierre por JS (.open)
+   para que los desplegables permanezcan estables al recorrerlos y se cierren limpiamente al salir. */
+
+/* ---------- Encabezado ---------- */
+.marca { text-decoration: none; color: inherit; }
+.encabezado-derecha { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+.con-menu .encabezado { border-bottom: none; box-shadow: none; }
+
+/* ---------- Layout ---------- */
+.layout-simple,
+.layout-menu { display: flex; flex-direction: column; flex: 1 0 auto; min-height: 0; }
+.layout-simple .layout-principal,
+.layout-menu .layout-principal { flex: 1 0 auto; min-width: 0; display: flex; flex-direction: column; }
+.con-menu .layout-principal > .contenido { flex: 1; }
+
+/* ---------- Barra superior del menú (azul) ---------- */
+.menu-sigh {
+    background: linear-gradient(90deg, var(--azul-profundo, #0E3A5C), var(--color-primario, #1f6fb5));
+    box-shadow: 0 4px 14px rgba(14, 58, 92, .18);
+    position: relative;
+    z-index: 1000;
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+}
+.menu-sigh-interno {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 5%;
+    min-height: 54px;
+    flex-wrap: wrap;
+}
+.menu-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 11px 13px;
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .88);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.menu-item:hover,
+.menu-grupo.open > .menu-titulo { color: #fff; background: rgba(255, 255, 255, .14); }
+.menu-activo.menu-item,
+.menu-grupo.menu-activo > .menu-titulo { color: #fff; border-bottom-color: var(--celeste, #5DB8E8); }
+.menu-item:focus-visible,
+.menu-opcion:focus-visible { outline: 2px solid var(--celeste, #5DB8E8); outline-offset: -2px; }
+.menu-flecha { font-size: .7rem; opacity: .78; transition: transform .16s ease; }
+.menu-grupo.open .menu-flecha { transform: rotate(180deg); }
+
+/* ---------- Desplegable ---------- */
+.menu-grupo { position: relative; }
+.menu-lista {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1001;
+    min-width: 268px;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+    margin-top: 4px;
+    padding: 6px 8px 8px;
+    background: #fff;
+    border: 1px solid #d6e4f0;
+    border-radius: 12px;
+    box-shadow: 0 14px 32px rgba(14, 58, 92, .22);
+}
+/* Puente invisible entre el botón y la tarjeta blanca para no perder el cursor */
+.menu-lista::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -8px;
+    height: 10px;
+}
+.menu-grupo.open > .menu-lista { display: block; }
+/* Los dos últimos grupos se alinean a la derecha para no salirse de la pantalla */
+.menu-grupo:nth-last-of-type(-n+2) > .menu-lista { left: auto; right: 0; }
+
+/* Secciones: Mantenimiento / Procesos / Reportes */
+.menu-seccion + .menu-seccion { margin-top: 4px; padding-top: 4px; border-top: 1px solid #e6eef5; }
+.menu-seccion-titulo {
+    display: block;
+    padding: 8px 12px 4px;
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #7a8594;
+}
+.menu-opcion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #253142;
+    text-decoration: none;
+    font-size: .86rem;
+    font-weight: 500;
+    transition: background-color .12s ease, color .12s ease;
+}
+.menu-opcion:hover,
+.menu-opcion:focus { background: #eaf3fb; color: var(--color-primario, #1f6fb5); }
+.menu-opcion-activa { background: #eaf3fb; color: var(--color-primario, #1f6fb5); font-weight: 700; }
+.menu-opcion-codigo {
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    color: #7a8594;
+    background: #f2f5f8;
+    padding: 2px 7px;
+    border-radius: 999px;
+    flex: none;
+}
+
+/* ---------- Usuario y cierre de sesión en la barra ---------- */
+.menu-espacio { flex: 1; }
+.menu-usuario { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: #fff; font-weight: 600; padding: 0 8px; }
+.menu-usuario .usuario-codigo { color: #fff; font-weight: 700; letter-spacing: .03em; }
+.menu-perfil {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .28);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+}
+.menu-item.menu-cerrar {
+    margin-left: 6px;
+    padding: 7px 16px;
+    text-transform: none;
+    letter-spacing: 0;
+    border: 1.5px solid rgba(255, 255, 255, .7);
+    border-radius: 999px;
+    color: #fff;
+    font-size: .82rem;
+}
+.menu-item.menu-cerrar:hover { background: #fff; color: #b3261e; border-color: #fff; }
+
+/* ---------- Migas (franja blanca debajo de la barra superior) ---------- */
+.franja.franja-migas,
+.crud-premium .franja.franja-migas {
+    background: #fff;
+    color: #1e3a56;
+    font-size: .86rem;
+    font-weight: 600;
+    padding: 12px 5%;
+    border-bottom: 1px solid #d6e2eb;
+    box-shadow: 0 2px 8px rgba(14, 58, 92, .05);
+}
+.franja-migas:empty { display: none; }
+.migas { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.migas span { color: #4a5563; font-weight: 600; }
+.migas strong { color: #1e3a56; }
+.migas-sep { padding: 0 9px; color: #9aa8b6 !important; font-weight: 400 !important; }
+.franja-migas .boton-franja,
+.crud-premium .dep-topbar .boton-franja,
+.crud-premium .franja-migas .boton-franja {
+    background: #fff;
+    color: #1f6fb5;
+    border: 1.5px solid #1f6fb5;
+    border-radius: 999px;
+    font-size: .8rem;
+    padding: 7px 16px;
+    width: auto;
+}
+.franja-migas .boton-franja:hover { background: #1f6fb5; color: #fff; }
+
+/* ---------- Páginas en construcción ---------- */
+.pagina-vacia { text-align: center; padding: 56px 24px; }
+.pagina-vacia-icono {
+    width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 18px; display: grid; place-items: center;
+    background: #eaf4fd; color: #1f6fb5; font-size: 1.6rem; font-weight: 700;
+}
+.pagina-vacia h2 { margin: 0 0 8px; color: #1e3a56; }
+.pagina-vacia p { margin: 0 auto; max-width: 520px; color: #6b7685; line-height: 1.55; }
+.pagina-vacia .pac-codigo-chip { display: inline-block; margin-top: 16px; }
+.inicio-ayuda { color: #4a5563; margin: 14px 0 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+    .menu-sigh-interno { padding: 6px 4%; }
+    .menu-espacio { display: none; }
+    .menu-grupo { width: 100%; }
+    .menu-grupo > .menu-titulo { width: 100%; justify-content: space-between; }
+    .menu-lista {
+        position: static;
+        max-height: none;
+        margin: 0 0 8px;
+        box-shadow: none;
+        border-radius: 10px;
+    }
+    .menu-grupo:nth-last-of-type(-n+2) > .menu-lista { left: 0; right: auto; }
+}

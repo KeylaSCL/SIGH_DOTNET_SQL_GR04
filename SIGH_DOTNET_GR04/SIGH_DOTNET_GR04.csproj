@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion />
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{6E0B1C1A-6F2D-4C8B-9B2E-5A1D2C3B4A60}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SIGH_GR04</RootNamespace>
+    <AssemblyName>SIGH_DOTNET_GR04</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Reportes RDLC (equivalente de JasperReports en .NET) -->
+    <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.WebForms">
+      <Version>150.1781.0</Version>
+    </PackageReference>
+    <!-- Dependencia del motor de reportes (se fija la versión que sí existe en NuGet) -->
+    <PackageReference Include="Microsoft.SqlServer.Types">
+      <Version>14.0.314.76</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Páginas y vistas -->
+    <Content Include="Views\Account\Login.aspx" />
+    <Content Include="Views\Archivo\Conectar.aspx" />
+    <Content Include="Views\Archivo\ImportarExportar.aspx" />
+    <Content Include="Views\Archivo\Salir.aspx" />
+    <Content Include="Views\Ayuda\AcercaDe.aspx" />
+    <Content Include="Views\Ayuda\AyudaEnLinea.aspx" />
+    <Content Include="Views\Finanzas\Bancos.aspx" />
+    <Content Include="Views\Finanzas\Cuentas.aspx" />
+    <Content Include="Views\Finanzas\DetalleFacturas.aspx" />
+    <Content Include="Views\GestionHospitalaria\Citas.aspx" />
+    <Content Include="Views\GestionHospitalaria\Especialidades.aspx" />
+    <Content Include="Views\GestionHospitalaria\HistoriaClinica.aspx" />
+    <Content Include="Views\GestionHospitalaria\Hospital.aspx" />
+    <Content Include="Views\GestionHospitalaria\PacienteDetalle.aspx" />
+    <Content Include="Views\GestionHospitalaria\Pacientes.aspx" />
+    <Content Include="Views\Home\Inicio.aspx" />
+    <Content Include="Views\Personal\Cargos.aspx" />
+    <Content Include="Views\Personal\Departamentos.aspx" />
+    <Content Include="Views\Personal\Factura.aspx" />
+    <Content Include="Views\Personal\Personas.aspx" />
+    <Content Include="Views\Personal\RolPago.aspx" />
+    <Content Include="Views\Personal\TipoPersona.aspx" />
+    <Content Include="Views\Seguridad\CambiarClave.aspx" />
+    <Content Include="Views\Seguridad\Perfiles.aspx" />
+    <Content Include="Views\Seguridad\PerfilesOpciones.aspx" />
+    <Content Include="Views\Seguridad\Sistemas.aspx" />
+    <Content Include="Views\Seguridad\Usuarios.aspx" />
+    <Content Include="Views\Shared\Mascota.ascx" />
+    <Content Include="Views\Shared\Menu.ascx" />
+    <Content Include="Views\Shared\Site.Master" />
+    <Content Include="Global.asax" />
+    <Content Include="Web.config" />
+    <!-- Recursos estáticos -->
+    <Content Include="Content\css\styles.css" />
+    <Content Include="Content\css\departamentos.css" />
+    <Content Include="Content\css\pacientes.css" />
+    <Content Include="Content\css\aspnet.css" />
+    <Content Include="Content\css\perfiles.css" />
+    <Content Include="Content\css\menu.css" />
+    <Content Include="Content\img\favicon.svg" />
+    <Content Include="Scripts\buscador.js" />
+    <Content Include="Scripts\menu.js" />
+    <Content Include="Scripts\pacientes.js" />
+    <!-- Reportes RDLC: se copian a bin\Reportes -->
+    <Content Include="Reportes\ReporteDepartamentos.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reportes\ReporteCargos.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reportes\ReportePacientes.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="App_Data\fotos\LEEME.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <!-- Controladores -->
+    <Compile Include="Controllers\FotoController.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\MenuController.cs" />
+    <Compile Include="Controllers\ReporteController.cs" />
+    <!-- Modelo -->
+    <Compile Include="Models\Usuario.cs" />
+    <Compile Include="Models\Departamento.cs" />
+    <Compile Include="Models\Cargo.cs" />
+    <Compile Include="Models\Catalogo.cs" />
+    <Compile Include="Models\Paciente.cs" />
+    <Compile Include="Models\DatoGeneral.cs" />
+    <Compile Include="Models\Academico.cs" />
+    <Compile Include="Models\Familiar.cs" />
+    <Compile Include="Models\Perfil.cs" />
+    <!-- Acceso a datos (DAO) -->
+    <Compile Include="Datos\ConexionBD.cs" />
+    <Compile Include="Datos\UsuarioDAO.cs" />
+    <Compile Include="Datos\DepartamentoDAO.cs" />
+    <Compile Include="Datos\CargoDAO.cs" />
+    <Compile Include="Datos\PacienteDAO.cs" />
+    <Compile Include="Datos\DatoGeneralDAO.cs" />
+    <Compile Include="Datos\AcademicoDAO.cs" />
+    <Compile Include="Datos\FamiliarDAO.cs" />
+    <Compile Include="Datos\ReporteDAO.cs" />
+    <Compile Include="Datos\SeguridadDAO.cs" />
+    <!-- Utilidades -->
+    <Compile Include="Util\PasswordUtil.cs" />
+    <Compile Include="Util\FotoUtil.cs" />
+    <Compile Include="Util\SecuenciaUtil.cs" />
+    <Compile Include="Util\PaginaBase.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Util\Html.cs" />
+    <Compile Include="Util\Permisos.cs" />
+    <!-- Code-behind -->
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Shared\Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Shared\Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Account\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Account\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Archivo\Conectar.aspx.cs">
+      <DependentUpon>Conectar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Archivo\Conectar.aspx.designer.cs">
+      <DependentUpon>Conectar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Archivo\ImportarExportar.aspx.cs">
+      <DependentUpon>ImportarExportar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Archivo\ImportarExportar.aspx.designer.cs">
+      <DependentUpon>ImportarExportar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Archivo\Salir.aspx.cs">
+      <DependentUpon>Salir.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Archivo\Salir.aspx.designer.cs">
+      <DependentUpon>Salir.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ayuda\AcercaDe.aspx.cs">
+      <DependentUpon>AcercaDe.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ayuda\AcercaDe.aspx.designer.cs">
+      <DependentUpon>AcercaDe.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ayuda\AyudaEnLinea.aspx.cs">
+      <DependentUpon>AyudaEnLinea.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ayuda\AyudaEnLinea.aspx.designer.cs">
+      <DependentUpon>AyudaEnLinea.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Finanzas\Bancos.aspx.cs">
+      <DependentUpon>Bancos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Finanzas\Bancos.aspx.designer.cs">
+      <DependentUpon>Bancos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Finanzas\Cuentas.aspx.cs">
+      <DependentUpon>Cuentas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Finanzas\Cuentas.aspx.designer.cs">
+      <DependentUpon>Cuentas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Finanzas\DetalleFacturas.aspx.cs">
+      <DependentUpon>DetalleFacturas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Finanzas\DetalleFacturas.aspx.designer.cs">
+      <DependentUpon>DetalleFacturas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GestionHospitalaria\Citas.aspx.cs">
+      <DependentUpon>Citas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GestionHospitalaria\Citas.aspx.designer.cs">
+      <DependentUpon>Citas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GestionHospitalaria\Especialidades.aspx.cs">
+      <DependentUpon>Especialidades.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GestionHospitalaria\Especialidades.aspx.designer.cs">
+      <DependentUpon>Especialidades.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GestionHospitalaria\HistoriaClinica.aspx.cs">
+      <DependentUpon>HistoriaClinica.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GestionHospitalaria\HistoriaClinica.aspx.designer.cs">
+      <DependentUpon>HistoriaClinica.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GestionHospitalaria\Hospital.aspx.cs">
+      <DependentUpon>Hospital.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GestionHospitalaria\Hospital.aspx.designer.cs">
+      <DependentUpon>Hospital.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GestionHospitalaria\PacienteDetalle.aspx.cs">
+      <DependentUpon>PacienteDetalle.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GestionHospitalaria\PacienteDetalle.aspx.designer.cs">
+      <DependentUpon>PacienteDetalle.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GestionHospitalaria\Pacientes.aspx.cs">
+      <DependentUpon>Pacientes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GestionHospitalaria\Pacientes.aspx.designer.cs">
+      <DependentUpon>Pacientes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Home\Inicio.aspx.cs">
+      <DependentUpon>Inicio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Home\Inicio.aspx.designer.cs">
+      <DependentUpon>Inicio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Personal\Cargos.aspx.cs">
+      <DependentUpon>Cargos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Personal\Cargos.aspx.designer.cs">
+      <DependentUpon>Cargos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Personal\Departamentos.aspx.cs">
+      <DependentUpon>Departamentos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Personal\Departamentos.aspx.designer.cs">
+      <DependentUpon>Departamentos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Personal\Factura.aspx.cs">
+      <DependentUpon>Factura.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Personal\Factura.aspx.designer.cs">
+      <DependentUpon>Factura.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Personal\Personas.aspx.cs">
+      <DependentUpon>Personas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Personal\Personas.aspx.designer.cs">
+      <DependentUpon>Personas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Personal\RolPago.aspx.cs">
+      <DependentUpon>RolPago.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Personal\RolPago.aspx.designer.cs">
+      <DependentUpon>RolPago.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Personal\TipoPersona.aspx.cs">
+      <DependentUpon>TipoPersona.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Personal\TipoPersona.aspx.designer.cs">
+      <DependentUpon>TipoPersona.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Seguridad\CambiarClave.aspx.cs">
+      <DependentUpon>CambiarClave.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Seguridad\CambiarClave.aspx.designer.cs">
+      <DependentUpon>CambiarClave.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Seguridad\Perfiles.aspx.cs">
+      <DependentUpon>Perfiles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Seguridad\Perfiles.aspx.designer.cs">
+      <DependentUpon>Perfiles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Seguridad\PerfilesOpciones.aspx.cs">
+      <DependentUpon>PerfilesOpciones.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Seguridad\PerfilesOpciones.aspx.designer.cs">
+      <DependentUpon>PerfilesOpciones.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Seguridad\Sistemas.aspx.cs">
+      <DependentUpon>Sistemas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Seguridad\Sistemas.aspx.designer.cs">
+      <DependentUpon>Sistemas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Seguridad\Usuarios.aspx.cs">
+      <DependentUpon>Usuarios.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Seguridad\Usuarios.aspx.designer.cs">
+      <DependentUpon>Usuarios.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup />
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>False</AutoAssignPort>
+          <DevelopmentServerPort>44380</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:44380/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

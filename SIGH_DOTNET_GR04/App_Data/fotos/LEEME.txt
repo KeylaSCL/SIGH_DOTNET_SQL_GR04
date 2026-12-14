@@ -1,0 +1,2 @@
+Carpeta donde la aplicación guarda las fotos de los pacientes (pac_<codigo>_<marca>.jpg/png).
+App_Data no se sirve directamente por IIS; las fotos se entregan con Foto.ashx solo a usuarios autenticados.

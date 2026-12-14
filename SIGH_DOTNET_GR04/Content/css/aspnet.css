@@ -1,0 +1,11 @@
+/* Ajuste para ASP.NET Web Forms: todo el contenido va dentro de <form id="formPrincipal">.
+   styles.css usa body como contenedor flex en columna; el formulario hereda ese papel. */
+#formPrincipal {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+}
+.oculto-aspnet { display: none !important; }

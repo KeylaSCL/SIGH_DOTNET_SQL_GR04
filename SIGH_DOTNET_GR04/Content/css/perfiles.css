@@ -1,0 +1,55 @@
+/* SIGH · Asignar perfiles (usa los estilos de departamentos.css y pacientes.css) */
+.crud-premium .per-selector { margin-bottom: 18px; }
+.crud-premium .per-selector-fila { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+.crud-premium .per-selector-fila .dep-field { flex: 1 1 280px; margin-bottom: 0; }
+.crud-premium .per-resumen { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 4px; }
+.crud-premium .per-resumen small { color: #6b7685; flex-basis: 100%; }
+
+/* Transferencia Disponibles <-> Asignados */
+.crud-premium .per-transfer {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px; align-items: stretch; margin-top: 6px;
+}
+.crud-premium .per-panel { border: 1px solid #d6e2eb; border-radius: 14px; background: #f8fbfd; display: flex; flex-direction: column; min-width: 0; }
+.crud-premium .per-panel-asignados { border-color: #b9dcc7; background: #f5fbf7; }
+.crud-premium .per-panel-cabecera {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px 14px; border-bottom: 1px solid #e1e9f0;
+}
+.crud-premium .per-panel-cabecera h3 { margin: 0; font-size: .9rem; color: #1e3a56; }
+.crud-premium .per-panel-asignados .per-panel-cabecera h3 { color: #1e7b4a; }
+.crud-premium .per-check-todos { font-size: .76rem; color: #6b7685; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.crud-premium .per-lista { height: 320px; overflow-y: auto; }
+.crud-premium .per-lista { overflow-x: hidden; }
+.crud-premium .per-tabla { margin: 0; min-width: 0; width: 100%; table-layout: auto; }
+.crud-premium .per-tabla td { overflow-wrap: anywhere; }
+.crud-premium .per-tabla td { padding-top: 9px; padding-bottom: 9px; }
+.crud-premium .per-tabla label { cursor: pointer; }
+.crud-premium .per-col-check { width: 34px; text-align: center; }
+.crud-premium .per-col-perfil { text-align: right; }
+.crud-premium .per-chip {
+  display: inline-block; padding: 3px 9px; border-radius: 999px; background: #eaf1f7;
+  color: #4a5563; font-size: .7rem; font-weight: 600; white-space: nowrap;
+}
+.crud-premium .per-vacia { margin: 0; padding: 26px 16px; text-align: center; color: #7a8594; font-size: .85rem; }
+.crud-premium .per-acciones { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.crud-premium .per-btn { min-width: 118px; width: auto; }
+.crud-premium .per-btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+/* Opciones del menú */
+.crud-premium .per-arbol { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.crud-premium .per-sistema { margin: 0; }
+.crud-premium .per-opcion {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-top: 8px;
+  border: 1px solid #e1e9f0; border-radius: 10px; background: #fff; cursor: pointer;
+}
+.crud-premium .per-opcion:hover { border-color: #9cc3e6; }
+.crud-premium .per-opcion input { width: 17px; height: 17px; accent-color: #1f6fb5; }
+.crud-premium .per-opcion-nombre { flex: 1; font-weight: 600; color: #253142; font-size: .88rem; }
+.crud-premium .per-opcion-codigo { font-size: .7rem; color: #7a8594; font-weight: 700; letter-spacing: .05em; }
+.crud-premium .per-opcion-fija { background: #f2f5f8; cursor: default; }
+
+@media (max-width: 820px) {
+  .crud-premium .per-transfer { grid-template-columns: 1fr; }
+  .crud-premium .per-acciones { flex-direction: row; justify-content: center; }
+}
